@@ -1,0 +1,25 @@
+name: toyadmos-ae
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy<2.0
+  - scipy<1.14
+  - absl-py~=1.4
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - jupyterlab
+  - ipykernel
+  - tqdm
+  - pip:
+      # Official recommended path since TF 2.13: pip wheel bundles matching
+      # CUDA 12 / cuDNN, no system CUDA toolkit needed. Works inside WSL2
+      # exactly as on native Linux, as long as the Windows host has the
+      # NVIDIA driver installed.
+      - tensorflow[and-cuda]==2.15.*
+      - tf-keras~=2.15.0
+      - tensorflow-model-optimization>=0.7.5,<0.8.0
+      - librosa==0.10.*
+      - soundfile
